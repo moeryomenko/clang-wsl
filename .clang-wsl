@@ -1,0 +1,63 @@
+---
+Version:         1
+Rules:
+  LeadingWhitespace: true
+  TrailingWhitespace: true
+  ExcessWhitespace: true
+  Assignment:      true
+  Declaration:     true
+  Expression:      true
+  If:              true
+  Loop:            true
+  Switch:          true
+  Return:          true
+  Branch:          true
+  Label:           true
+  ErrorCheck:      true
+  RAII:            true
+  Coroutine:       true
+  Exception:       true
+  CuddleLimit:     true
+  Case:            false
+  AfterBlock:      false
+  AfterExpression: false
+  AssignmentExclusive: false
+  CuddleGroup:     false
+Whitespace:
+  MaxEmptyLines:   1
+  BranchMaxLines:  2
+  CaseMaxLines:    0
+Grouping:
+  CuddleMaxStatements: 1
+  AllowFirstInBlock: true
+  AllowWholeBlock: false
+  AssignmentMode:  Compatible
+ErrorHandling:
+  ResultTypes:
+    - '::std::expected'
+    - '::std::optional'
+    - '::std::error_code'
+    - '::std::unique_ptr'
+    - '::std::shared_ptr'
+  CustomPatterns:  []
+RAII:
+  ResourceTypes:
+    - '::std::lock_guard'
+    - '::std::unique_lock'
+    - '::std::shared_lock'
+    - '::std::scoped_lock'
+  CustomPatterns:  []
+Safety:
+  ProtectLineSensitiveCode: true
+  LineSensitiveAPIs: []
+  IncludeHeaders:  false
+  IncludeGenerated: false
+  ReportSkippedRegions: false
+Formatting:
+  ExpandRanges:    false
+  PreserveLineEndings: true
+Exclusions:
+  - 'third_party/**'
+  - 'vendor/**'
+  - 'generated/**'
+...
