@@ -1,0 +1,10 @@
+# RUN: cp %S/leading.cpp %t.cpp
+# RUN: %tidy --load=%plugin --checks=-*,wsl-style --fix --format-style=none %t.cpp -- -std=c++20 2>&1 | %filecheck %s --check-prefix=DIAG
+# RUN: %formatter --mode=wsl-only %S/leading.cpp -- -std=c++20 > %t.formatted
+# RUN: diff %t.cpp %t.formatted
+# RUN: diff %S/leading.expected %t.formatted
+
+# DIAG: LeadingWhitespace: found 1 empty line(s), expected 0 (block edge) [wsl-style]
+# DIAG: If: found 2 empty line(s), expected 0 (control predecessor references) [wsl-style]
+# DIAG: TrailingWhitespace: found 1 empty line(s), expected 0 (block edge) [wsl-style]
+# DIAG: clang-tidy applied 3 of 3 suggested fixes.
