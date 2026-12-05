@@ -1,0 +1,11 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(LLVM @LLVM_PACKAGE_VERSION@ EXACT CONFIG)
+find_dependency(Clang @LLVM_PACKAGE_VERSION@ EXACT CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/ClangWSLTargets.cmake")
+set_property(TARGET ClangWSL::wsl_llvm_abi APPEND PROPERTY
+    INTERFACE_INCLUDE_DIRECTORIES "${LLVM_INCLUDE_DIRS}" "${CLANG_INCLUDE_DIRS}")
+set_property(TARGET ClangWSL::wsl_llvm_abi APPEND PROPERTY
+    INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${LLVM_INCLUDE_DIRS}" "${CLANG_INCLUDE_DIRS}")
+check_required_components(ClangWSL)
