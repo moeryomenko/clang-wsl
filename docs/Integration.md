@@ -2,7 +2,8 @@
 
 ## Compiler and SDK
 
-The release baseline is LLVM/Clang 21.1.x with matching clang-tools-extra. For custom
+The release baseline is LLVM/Clang 21.1.x with matching clang-tools-extra. The build also
+supports LLVM/Clang 23.1.x with matching clang-tools-extra. For custom
 toolchains, configure LLVM from the pinned 21.1.8 tree at commit
 `2078da43e25a4623cab2d0d60decddf709aaea28`. Install the shared LLVM and Clang
 libraries and build clang-tidy with plugin support and exported host symbols.
@@ -18,8 +19,8 @@ cmake --install llvm-build
 ```
 
 Configure on each native target for Linux x86-64, Linux AArch64 and macOS ARM64.
-Use the same C++ standard library and ABI as the host. A toolchain from a version outside
-21.1.x requires independent compatibility validation before support can be enabled.
+Use the same C++ standard library and ABI as the host. A toolchain outside the supported
+series requires independent compatibility validation before support can be enabled.
 
 The CMake package is `ClangWSL`. The exported libraries have the `ClangWSL::` namespace and
 link to the exact LLVM/Clang patch version used for an install. Enable C and C++ in a consumer

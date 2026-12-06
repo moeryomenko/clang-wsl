@@ -5,21 +5,21 @@ The same policy runs in `clang-wsl-format` and the `wsl-style` clang-tidy check.
 
 ## Build and verify
 
-Use CMake 3.25+, a C++20 compiler and a matching LLVM, Clang and clang-tools-extra 21.1.x
-installation. The build requires shared `LLVM` and `clang-cpp`, clang-tidy development headers,
+Use CMake 3.25+, a C++20 compiler and a matching LLVM, Clang and clang-tools-extra installation
+from the 21.1.x or 23.1.x series. The build requires shared `LLVM` and `clang-cpp`, clang-tidy development headers,
 resource headers and a clang-tidy executable that exports the plugin API. Tests also require
 Python 3, lit and FileCheck.
 
 ```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH=/path/to/llvm-21.1
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build --output-on-failure
 cmake --install build --prefix /path/to/clang-wsl
 ```
 
-For a toolchain installed outside the platform's shared-library search path, make that
-toolchain's library directory available to both adapters when configuring and running.
+For a toolchain installed under a custom prefix, pass `-DCMAKE_PREFIX_PATH=/path/to/llvm`.
+If its library directory is outside the platform's shared-library search path, make it
+available to both adapters when configuring and running.
 Build the compiler distribution and this project with compatible C++ runtimes and ABI settings.
 See the [integration guide](docs/Integration.md) for a pinned LLVM build recipe and installation
 checks.

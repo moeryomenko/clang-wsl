@@ -3,11 +3,15 @@
 
 #include "clang-tidy/ClangTidyCheck.h"
 #include "clang-tidy/ClangTidyModule.h"
-#include "clang-tidy/ClangTidyModuleRegistry.h"
 #include "clang/AST/ASTContext.h"
 #include "clang/ASTMatchers/ASTMatchers.h"
 #include "clang/Basic/SourceManager.h"
 #include "clang/Lex/Preprocessor.h"
+#include "llvm/Config/llvm-config.h"
+
+#if LLVM_VERSION_MAJOR == 21
+#include "clang-tidy/ClangTidyModuleRegistry.h"
+#endif
 
 #include <filesystem>
 #include <map>

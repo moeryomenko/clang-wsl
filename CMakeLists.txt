@@ -5,9 +5,9 @@ include(CTest)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-find_package(LLVM 21.1 REQUIRED CONFIG)
-if(NOT LLVM_PACKAGE_VERSION MATCHES "^21\\.1\\.[0-9]+$")
-    message(FATAL_ERROR "ClangWSL requires LLVM 21.1.x, found ${LLVM_PACKAGE_VERSION}")
+find_package(LLVM REQUIRED CONFIG)
+if(NOT LLVM_PACKAGE_VERSION MATCHES "^(21|23)\\.1\\.[0-9]+$")
+    message(FATAL_ERROR "ClangWSL requires LLVM 21.1.x or 23.1.x, found ${LLVM_PACKAGE_VERSION}")
 endif()
 find_package(Clang ${LLVM_PACKAGE_VERSION} EXACT REQUIRED CONFIG)
 foreach(dependency IN ITEMS LLVM clang-cpp)
@@ -37,8 +37,7 @@ if(NOT tidy_nm_status EQUAL 0)
     message(FATAL_ERROR "Could not inspect clang-tidy's exported symbols")
 endif()
 foreach(symbol IN ITEMS
-    "Registry<clang::tidy::ClangTidyModule>::Head"
-    "Registry<clang::tidy::ClangTidyModule>::Tail"
+    "Registry<clang::tidy::ClangTidyModule>::add_node"
     "clang::tidy::ClangTidyCheck::ClangTidyCheck"
     "clang::tidy::ClangTidyCheck::configurationDiag"
     "clang::tidy::ClangTidyCheck::diag"
@@ -53,7 +52,7 @@ foreach(symbol IN ITEMS
     endif()
 endforeach()
 
-find_path(WSL_CLANG_TIDY_INCLUDE_DIR clang-tidy/ClangTidyModuleRegistry.h
+find_path(WSL_CLANG_TIDY_INCLUDE_DIR clang-tidy/ClangTidyModule.h
     PATHS ${LLVM_INCLUDE_DIRS} ${CLANG_INCLUDE_DIRS} NO_DEFAULT_PATH REQUIRED)
 foreach(dependency IN ITEMS LLVM clang-cpp)
     get_target_property(linkage ${dependency} TYPE)
