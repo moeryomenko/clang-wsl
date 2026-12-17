@@ -9,7 +9,8 @@ find_package(LLVM REQUIRED CONFIG)
 if(NOT LLVM_PACKAGE_VERSION MATCHES "^(21|23)\\.1\\.[0-9]+$")
     message(FATAL_ERROR "ClangWSL requires LLVM 21.1.x or 23.1.x, found ${LLVM_PACKAGE_VERSION}")
 endif()
-find_package(Clang ${LLVM_PACKAGE_VERSION} EXACT REQUIRED CONFIG)
+set(WSL_LLVM_SERIES "${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}")
+find_package(Clang ${WSL_LLVM_SERIES} REQUIRED CONFIG)
 foreach(dependency IN ITEMS LLVM clang-cpp)
     if(NOT TARGET ${dependency})
         message(FATAL_ERROR "The LLVM installation is missing the ${dependency} target")
@@ -19,9 +20,9 @@ find_program(WSL_CLANG_TIDY NAMES clang-tidy
     HINTS "${LLVM_TOOLS_BINARY_DIR}" NO_DEFAULT_PATH REQUIRED)
 execute_process(COMMAND "${WSL_CLANG_TIDY}" --version
     OUTPUT_VARIABLE tidy_version RESULT_VARIABLE tidy_status)
-string(REPLACE "." "\\." llvm_version_regex "${LLVM_PACKAGE_VERSION}")
-if(NOT tidy_status EQUAL 0 OR NOT tidy_version MATCHES "LLVM version ${llvm_version_regex}([^0-9.]|$)")
-    message(FATAL_ERROR "clang-tidy must run and match LLVM ${LLVM_PACKAGE_VERSION}")
+string(REPLACE "." "\\." llvm_version_regex "${WSL_LLVM_SERIES}")
+if(NOT tidy_status EQUAL 0 OR NOT tidy_version MATCHES "LLVM version ${llvm_version_regex}\\.[0-9]+([^0-9.]|$)")
+    message(FATAL_ERROR "clang-tidy must run and match LLVM ${WSL_LLVM_SERIES}.x")
 endif()
 
 # Resolve clang-tidy symbols from the host at load time. Linking a static
@@ -117,6 +118,7 @@ target_compile_definitions(wsl_format PRIVATE
     WSL_CLANG_PATH="${WSL_CLANG}"
     WSL_RESOURCE_DIR="${wsl_resource_dir}"
     WSL_LLVM_VERSION="${LLVM_PACKAGE_VERSION}"
+    WSL_LLVM_SERIES="${WSL_LLVM_SERIES}"
     WSL_LLVM_TARGET="${LLVM_HOST_TRIPLE}"
     WSL_VERSION="${PROJECT_VERSION}"
     WSL_LLVM_RTTI="${LLVM_ENABLE_RTTI}"

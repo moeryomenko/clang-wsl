@@ -23,7 +23,8 @@ Use the same C++ standard library and ABI as the host. A toolchain outside the s
 series requires independent compatibility validation before support can be enabled.
 
 The CMake package is `ClangWSL`. The exported libraries have the `ClangWSL::` namespace and
-link to the exact LLVM/Clang patch version used for an install. Enable C and C++ in a consumer
+require the same LLVM/Clang major and minor version used for an install; patch versions may differ.
+Enable C and C++ in a consumer
 because LLVM distributions may use C during dependency detection.
 
 ```cmake

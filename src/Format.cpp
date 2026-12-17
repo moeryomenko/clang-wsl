@@ -218,9 +218,9 @@ llvm::StringRef versionMetadata() {
 
 llvm::Expected<FormatResult> formatFile(llvm::StringRef path, llvm::StringRef code,
                                         const Compilation &command, const FormatOptions &opts) {
-    if (!llvm::StringRef(clang::getClangFullVersion()).contains("version " WSL_LLVM_VERSION))
+    if (!llvm::StringRef(clang::getClangFullVersion()).contains("version " WSL_LLVM_SERIES "."))
         return llvm::make_error<Failure>(Status::ABI, path.str(), 0,
-                                         "loaded Clang does not match " WSL_LLVM_VERSION);
+                                         "loaded Clang does not match " WSL_LLVM_SERIES ".x");
     if (code.size() >= std::numeric_limits<unsigned>::max() / 2)
         return llvm::make_error<Failure>(Status::Safety, path.str(), 0,
                                          "source exceeds offset limit");
